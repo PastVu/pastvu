@@ -87,7 +87,7 @@ export default Cliche.extend({
                 redis: ko.observableArray(), // Array of cids of inactive excluded regions, because of inactive parents
                 geo: ko.observableArray(),
                 dir: ko.observableArray(),
-                // Current gallery sort field. Empty means default (sdate - shoot/scan date).
+                // Current gallery sort field. Empty means default (sdate - publication time).
                 // Possible values: 'ldate' (upload date), 'cdate' (last action), 'lcomdate' (last comment)
                 sort: ko.observable(''),
                 year: ko.observable(this.year),
@@ -560,9 +560,6 @@ export default Cliche.extend({
             this.filterActiveChangeBlock = true;
             this.filter.active(true);
             this.filterActiveChangeBlock = false;
-            // Re-invoke after silent activation so the filter URL is updated on first click
-            this.filterChangeHandle();
-            return;
         }
 
         // If number of children regions equals to zero and rs equals '1',

@@ -1458,6 +1458,9 @@ async function givePrevNextCids({ cid }) {
     return { prev: prev && prev.cid, next: next && next.cid };
 }
 
+// Fields the gallery can be sorted by, besides default 'sdate' (publication time)
+const sortFields = new Set(['ldate', 'cdate', 'lcomdate']);
+
 /**
  * Return full gallery based of user's rights and filters in compact view
  *
@@ -1470,15 +1473,13 @@ async function givePrevNextCids({ cid }) {
  * @param {object} obj.options.customQuery
  * @param {ObjectId} obj.userId _id of user, if we need gallery by user
  */
-const sortFields = new Set(['ldate', 'cdate', 'lcomdate']);
-
 async function givePhotos({ filter, options: { skip = 0, limit = 40, random = false, customQuery }, userId }) {
     const { handshake: { usObj: iAm } } = this;
 
     skip = Math.abs(Number(skip)) || 0;
     limit = Math.min(Math.abs(Number(limit)), 100) || 40;
 
-    // Determine sort field. Fall back to 'sdate' (shoot/scan date) if none specified or invalid.
+    // Determine sort field. Fall back to 'sdate' (publication time) if none specified or invalid.
     const sortField = filter.sort && sortFields.has(filter.sort) ? filter.sort : 'sdate';
     const buildQueryResult = buildPhotosQuery(filter, userId, iAm, random);
     const { query } = buildQueryResult;
@@ -1611,6 +1612,8 @@ async function givePhotos({ filter, options: { skip = 0, limit = 40, random = fa
             c: buildQueryResult.c,
             geo: filter.geo,
             dir: filter.dir,
+            // Client restores selected sort from here, so it must be echoed back
+            sort: sortField === 'sdate' ? undefined : sortField,
         },
     };
 }

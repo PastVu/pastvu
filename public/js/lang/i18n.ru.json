@@ -1024,7 +1024,7 @@
     "History restored": "История восстановлена",
     "Restored to the version of {{date}}": "Восстановлено к версии от {{date}}",
     "Unable to load part of the page. Please refresh the page and try again": "Не удалось загрузить часть страницы. Обновите страницу и попробуйте снова",
-    "Default (shoot/scan date)": "По умолчанию (дата съёмки/сканирования)",
+    "Publication date": "Дате публикации",
     "Upload date": "Дате загрузки",
     "Last action date": "Дате последнего действия",
     "Last comment date": "Дате последнего комментария"
