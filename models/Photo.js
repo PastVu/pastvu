@@ -42,8 +42,11 @@ const PhotoSchema = new Schema({
     adate: { type: Date, sparse: true },
     // Time fo sort (for example, new photo must be always at top of user gallery)
     sdate: { type: Date, 'default': Date.now, required: true, index: true },
-    // Last change time
-    cdate: { type: Date },
+    // Last change time, indexed for gallery sorting by last action
+    cdate: { type: Date, index: true },
+    // Time of the latest not removed comment, for gallery sorting by last comment.
+    // Not sparse: MongoDB can't use sparse index to sort query that doesn't filter on this field
+    lcomdate: { type: Date, index: true },
     // Time of last change, which used for notifying user about change
     // cdate - shows change time of many attributes (including status),
     // whereas ucdate tracks only human-readable attributes

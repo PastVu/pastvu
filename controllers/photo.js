@@ -1458,6 +1458,9 @@ async function givePrevNextCids({ cid }) {
     return { prev: prev && prev.cid, next: next && next.cid };
 }
 
+// Fields the gallery can be sorted by, besides default 'sdate' (publication time)
+const sortFields = new Set(['ldate', 'cdate', 'lcomdate']);
+
 /**
  * Return full gallery based of user's rights and filters in compact view
  *
@@ -1476,6 +1479,8 @@ async function givePhotos({ filter, options: { skip = 0, limit = 40, random = fa
     skip = Math.abs(Number(skip)) || 0;
     limit = Math.min(Math.abs(Number(limit)), 100) || 40;
 
+    // Determine sort field. Fall back to 'sdate' (publication time) if none specified or invalid.
+    const sortField = filter.sort && sortFields.has(filter.sort) ? filter.sort : 'sdate';
     const buildQueryResult = buildPhotosQuery(filter, userId, iAm, random);
     const { query } = buildQueryResult;
 
@@ -1527,7 +1532,7 @@ async function givePhotos({ filter, options: { skip = 0, limit = 40, random = fa
             ]);
         } else {
             [photos, count] = await Promise.all([
-                Photo.find(query, fieldsSelect, { lean: true, skip, limit, sort: { sdate: -1 } }).exec(),
+                Photo.find(query, fieldsSelect, { lean: true, skip, limit, sort: { [sortField]: -1 } }).exec(),
                 Photo.countDocuments(query).exec(),
             ]);
         }
@@ -1607,6 +1612,8 @@ async function givePhotos({ filter, options: { skip = 0, limit = 40, random = fa
             c: buildQueryResult.c,
             geo: filter.geo,
             dir: filter.dir,
+            // Client restores selected sort from here, so it must be echoed back
+            sort: sortField === 'sdate' ? undefined : sortField,
         },
     };
 }
@@ -1633,7 +1640,7 @@ const givePublicNoGeoIndex = (function () {
     };
 }());
 
-const filterProps = { geo: [], dir: [], r: [], rp: [], rs: [], re: [], s: [], t: [], y: [], c: [] };
+const filterProps = { geo: [], dir: [], r: [], rp: [], rs: [], re: [], s: [], t: [], y: [], c: [], sort: [] };
 const delimeterParam = '_';
 const delimeterVal = '!';
 export function parseFilter(filterString) {
@@ -1813,6 +1820,10 @@ export function parseFilter(filterString) {
                             result.c = c;
                         }
                     }
+                }
+            } else if (filterParam === 'sort') {
+                if (sortFields.has(filterVal)) {
+                    result.sort = filterVal;
                 }
             }
         }

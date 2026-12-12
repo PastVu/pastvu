@@ -986,6 +986,11 @@ async function create(data) {
 
     obj.ccount = (obj.ccount || 0) + 1;
 
+    // Track the timestamp of the most recent comment for gallery sort-by-last-comment
+    if (data.type === 'photo') {
+        obj.lcomdate = stamp;
+    }
+
     const promises = [obj.save()];
 
     iAm.user.ccount += 1;
@@ -1006,6 +1011,20 @@ async function create(data) {
     subscrController.commentAdded(obj._id, iAm.user, stamp);
 
     return { comment, frag };
+}
+
+/**
+ * Stamp of the latest not removed comment of the photo, used as photo's lcomdate
+ *
+ * @param {ObjectId} photoId
+ * @returns {Promise<Date|undefined>} undefined if photo has no comments left
+ */
+async function getLastCommentStamp(photoId) {
+    const latestComment = await Comment.findOne(
+        { obj: photoId, del: null }, { _id: 0, stamp: 1 }, { lean: true, sort: { stamp: -1 } }
+    ).exec();
+
+    return latestComment ? latestComment.stamp : undefined;
 }
 
 /**
@@ -1142,6 +1161,10 @@ async function remove(data) {
 
     obj.ccount = (obj.ccount || 0) - countCommentsRemoved;
     obj.cdcount = (obj.cdcount || 0) + countCommentsRemoved;
+
+    if (data.type === 'photo') {
+        obj.lcomdate = await getLastCommentStamp(obj._id);
+    }
 
     const promises = [obj.save()];
 
@@ -1315,6 +1338,10 @@ async function restore({ cid, type }) {
 
     obj.ccount = (obj.ccount || 0) + countCommentsRestored;
     obj.cdcount = (obj.cdcount || 0) - countCommentsRestored;
+
+    if (type === 'photo') {
+        obj.lcomdate = await getLastCommentStamp(obj._id);
+    }
 
     const promises = [obj.save()];
 
