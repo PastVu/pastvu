@@ -87,7 +87,7 @@
     "devDependencies": {
         "@babel/core": "7.29.7",
         "@babel/preset-env": "7.29.7",
-        "@babel/register": "7.29.7",
+        "@babel/register": "8.1.5",
         "@eslint/js": "10.0.1",
         "babel-jest": "30.5.2",
         "browserslist-to-esbuild": "2.1.1",
