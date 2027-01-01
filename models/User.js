@@ -101,26 +101,19 @@ registerModel(db => {
     });
 
     // Before every save generate hash and salt with Blowfish, if password changed
-    UserScheme.pre('save', async function (next) {
+    UserScheme.pre('save', async function () {
         const user = this;
 
         // only hash the password if it has been modified (or is new)
         if (!this.isModified('pass')) {
-            return next();
+            return;
         }
 
-        try {
-            // Generate salt
-            const salt = await bcrypt.genSalt(SALT_ROUNDS);
-            // Hash the password along with our new salt
-            const hash = await bcrypt.hash(user.pass, salt);
+        // Generate salt
+        const salt = await bcrypt.genSalt(SALT_ROUNDS);
 
-            // Override the cleartext password with the hashed one
-            user.pass = hash;
-            next();
-        } catch (err) {
-            next(err);
-        }
+        // Override the cleartext password with the one hashed along with our new salt
+        user.pass = await bcrypt.hash(user.pass, salt);
     });
 
     // Checks if pass is right for current user

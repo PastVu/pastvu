@@ -968,7 +968,7 @@ async function userPCountUpdate(user, newDelta = 0, publicDelta = 0, inactiveDel
             pcount: publicDelta || 0,
             pdcount: inactiveDelta || 0,
         },
-    }, { new: true, projection: { pfcount: 1, pcount: 1, pdcount: 1 }, lean: true }).exec();
+    }, { returnDocument: 'after', projection: { pfcount: 1, pcount: 1, pdcount: 1 }, lean: true }).exec();
     const ownerObj = session.getOnline({ userId });
 
     if (!ownerObj || !counters) {

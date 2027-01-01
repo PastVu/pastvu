@@ -214,7 +214,7 @@ const STPhotoConveyerSchema = new Schema(
     { strict: true }
 );
 
-PhotoSchema.pre('save', function (next) {
+PhotoSchema.pre('save', function () {
     if (this.isModified('year') || this.isModified('year2')) {
         // Fill aggregated year field. '—' here is em (long) dash '&mdash;' (not hyphen or minus)
         if (_.isNumber(this.year) && _.isNumber(this.year2) && this.year && this.year2) {
@@ -241,8 +241,6 @@ PhotoSchema.pre('save', function (next) {
             this.y = undefined;
         }
     }
-
-    return next();
 });
 
 registerModel(db => {
