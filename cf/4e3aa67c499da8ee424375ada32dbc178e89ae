@@ -1,0 +1,19 @@
+views/includes/nojs.pug
+  s_16b9d3077ba4d8::t_ff6325ae672768 14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cf4e3aa67c499da8ee424375ada32dbc178e89ae",
+  "prompts": {},
+  "sessions": {
+    "s_16b9d3077ba4d8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "968b5a26-c714-4c3e-b577-63a3fb6d0ff3",
+        "model": "unknown"
+      },
+      "human_author": "Ruslan Kabalin <ruslan.kabalin@gmail.com>"
+    }
+  }
+}
