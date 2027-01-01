@@ -1,0 +1,20 @@
+controllers/__tests__/photo.test.js
+  s_16b9d3077ba4d8::t_a56db318ef46e0 6-9,96-147
+  s_16b9d3077ba4d8::t_06be8094fb6925 148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6655e68f45d8c4278c46996a23db9f64649d2523",
+  "prompts": {},
+  "sessions": {
+    "s_16b9d3077ba4d8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "968b5a26-c714-4c3e-b577-63a3fb6d0ff3",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Ruslan Kabalin <ruslan.kabalin@gmail.com>"
+    }
+  }
+}
