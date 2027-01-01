@@ -2975,6 +2975,7 @@ export function buildPhotosQuery(filter, forUserId, iAm, random) {
     let queryMod; // Request within the moderated regions
     let rqueryPub;
     let rqueryMod;
+    let modNeedsOpened = false; // Moderated regions must also give opened statuses, since queryPub doesn't cover them
 
     let regionsArr = [];
     let regionsCids = [];
@@ -3212,6 +3213,10 @@ export function buildPhotosQuery(filter, forUserId, iAm, random) {
 
                     rqueryMod = regionQuery.rquery;
                     queryMod = {};
+
+                    // queryPub is limited to regionsPub, so public photos of moderated regions
+                    // have to be given by queryMod, otherwise they disappear when closed statuses are added
+                    modNeedsOpened = true;
                 }
             }
         }
@@ -3246,10 +3251,13 @@ export function buildPhotosQuery(filter, forUserId, iAm, random) {
             statusesClosed.push(...statusesOpened);
         }
 
-        if (statusesClosed.length) {
-            if (statusesClosed.length < allStatuses.length) {
+        // Statuses for queryMod; opened ones are already in result.s through queryPub
+        const statusesMod = queryPub && modNeedsOpened ? [...statusesClosed, ...statusesOpened] : statusesClosed;
+
+        if (statusesMod.length) {
+            if (statusesMod.length < allStatuses.length) {
                 // User is not selecting all statuses, specify list
-                queryMod.s = statusesClosed.length > 1 ? { $in: statusesClosed } : statusesClosed[0];
+                queryMod.s = statusesMod.length > 1 ? { $in: statusesMod } : statusesMod[0];
             }
 
             result.s.push(...statusesClosed);
