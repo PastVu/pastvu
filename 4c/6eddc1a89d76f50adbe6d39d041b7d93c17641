@@ -1,0 +1,28 @@
+package.json
+  s_16b9d3077ba4d8::t_4063544e8782aa 58
+controllers/queue.js
+  s_16b9d3077ba4d8::t_8e1cf157db60b4 96,132-139,161,165-181
+  s_16b9d3077ba4d8::t_ebdd5a6f330415 182-183
+controllers/__tests__/queue.test.js
+  s_16b9d3077ba4d8::t_8e1cf157db60b4 103-123
+worker.js
+  s_16b9d3077ba4d8::t_8e1cf157db60b4 69
+package-lock.json
+  s_16b9d3077ba4d8::t_6e270e961eae03 18,2966-2968,2979-2981,2992-2994,3005-3007,3018-3020,3031-3033,7222-7224,7227-7228,7230-7231,7234,7237-7239,7243-7251,7258-7260,7861-7863,7866,7869,11952-11954,11957,11961-11963,11974-11979
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4c6eddc1a89d76f50adbe6d39d041b7d93c17641",
+  "prompts": {},
+  "sessions": {
+    "s_16b9d3077ba4d8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "968b5a26-c714-4c3e-b577-63a3fb6d0ff3",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Ruslan Kabalin <ruslan.kabalin@gmail.com>"
+    }
+  }
+}
