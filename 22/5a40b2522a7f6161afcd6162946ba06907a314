@@ -1,0 +1,31 @@
+controllers/photo.js
+  s_16b9d3077ba4d8::t_a3bb3ad7d53b22 971
+package.json
+  s_16b9d3077ba4d8::t_29fc1a45719803 75,104
+tests/setup.js
+  s_16b9d3077ba4d8::t_776695803204fd 6,13-15
+jest.config.js
+  s_16b9d3077ba4d8::t_658c82c1464dee 12-14
+models/Photo.js
+  s_16b9d3077ba4d8::t_a3bb3ad7d53b22 217
+models/User.js
+  s_16b9d3077ba4d8::t_a3bb3ad7d53b22 104,109,112-116
+package-lock.json
+  s_16b9d3077ba4d8::t_f183c3340dc22a 35,64,3524-3529,6503-6505,6927-6929,6937-6939,6952-6954,6961,6983-6985,7011-7013,11124-11126,11129,11702-11704,11709-11710,11717-11719,11727,11729,11731,11733,11824-11826,11829-11831,11833,11835,11838,11855-11857,11860,13794-13796,14593-14595
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "225a40b2522a7f6161afcd6162946ba06907a314",
+  "prompts": {},
+  "sessions": {
+    "s_16b9d3077ba4d8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "968b5a26-c714-4c3e-b577-63a3fb6d0ff3",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Ruslan Kabalin <ruslan.kabalin@gmail.com>"
+    }
+  }
+}
