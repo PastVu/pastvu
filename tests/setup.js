@@ -3,19 +3,20 @@
  * GNU Affero General Public License v3.0+ (see COPYING or https://www.gnu.org/licenses/agpl.txt)
  */
 
-import connectDb, { waitDb } from '../controllers/connection';
+import connectDb, { registerModel, waitDb } from '../controllers/connection';
 import mongoose from 'mongoose';
 import { UserSettings } from '../models/UserSettings';
 
 jest.setTimeout(10000);
 jest.mock('../controllers/mail');
 
+// Seed UserSettings collection before waitDb is resolved, as controllers/settings reads it at that point.
+registerModel(() => seedDatabase());
+
 // Runs before any of the tests in test file run.
 beforeAll(async () => {
     await connectDb({ mongo: { uri: process.env.MONGO_INSTANCE_URI } });
     await waitDb;
-    // Seed UserSettings collection.
-    await seedDatabase();
 });
 
 beforeEach(async () => {
