@@ -66,7 +66,7 @@ function setupSessionQueue() {
                     removeOnFail: true,
                 },
             }),
-        ]);
+        ]).then(() => sessionQueue.removeStaleJobSchedulers(['archiveExpiredSessions', 'calcUserStats']));
     });
 }
 

@@ -100,6 +100,27 @@ describe('queue job completion', () => {
         }
     });
 
+    it('removes stale job schedulers and keeps active ones', async () => {
+        expect.assertions(2);
+
+        const repeat = { every: 60000 };
+
+        queue.process('kept', jest.fn());
+
+        try {
+            await queue.upsertJobScheduler('kept', repeat);
+            await queue.upsertJobScheduler('stale', repeat, { name: 'kept' });
+            await queue.removeStaleJobSchedulers(['kept']);
+
+            const schedulers = await listener.queue.getJobSchedulers();
+
+            expect(schedulers.map(({ key }) => key)).toStrictEqual(['kept']);
+            await expect(listener.queue.getJobScheduler('stale')).resolves.toBeUndefined();
+        } finally {
+            await listener.queue.removeJobScheduler('kept');
+        }
+    });
+
     it('runJob returns result.data to the caller', async () => {
         expect.assertions(1);
 
