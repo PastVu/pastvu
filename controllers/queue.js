@@ -93,7 +93,7 @@ function getQueueEvents(name) {
  * supposed to be used on worker start.
  *
  * @param {string} name Name of the queue.
- * @returns {{name: string, process: Function, add: Function}}
+ * @returns {{name: string, process: Function, add: Function, upsertJobScheduler: Function, removeStaleJobSchedulers: Function}}
  */
 export async function createQueue(name) {
     const queueLogPrefix = `Queue '${name}'`;
@@ -129,15 +129,15 @@ export async function createQueue(name) {
                 logger.info(`${queueLogPrefix} job '${job.name}' reported: ${result.message}`);
             }
 
-            const every = job.opts.repeat?.every;
-
-            if (every) {
-                const nextRunMillis = Math.floor(Date.now() / every) * every + every;
-                const nextRun = new Date(nextRunMillis).toString();
-
-                logger.info(`${queueLogPrefix} job '${job.name}' next run is scheduled on ${nextRun}`);
+            if (job.repeatJobKey) {
+                queue.getJobScheduler(job.repeatJobKey).then(scheduler => {
+                    if (scheduler?.next) {
+                        logger.info(`${queueLogPrefix} job '${job.name}' next run is scheduled on ${new Date(scheduler.next)}`);
+                    }
+                }).catch(err => {
+                    logger.warn(`${queueLogPrefix} job '${job.name}' next run can't be determined: ${err}`);
+                });
             }
-            // TODO: Output next run info for jobs defined using cron syntax.
         });
 
         worker.on('failed', (job, err) => {
@@ -157,7 +157,28 @@ export async function createQueue(name) {
         name,
         process: (jobName, handler) => handlers.set(jobName, handler),
         add: (jobName, data, opts) => queue.add(jobName, data, opts),
+        upsertJobScheduler: (schedulerId, repeat, template) => queue.upsertJobScheduler(schedulerId, repeat, template),
+        removeStaleJobSchedulers: activeIds => removeStaleJobSchedulers(queue, activeIds),
     };
+}
+
+/**
+ * Remove job schedulers which are no longer defined in the code. This includes
+ * repeatable jobs created by BullMQ < 6: they are stored under hashed keys and
+ * BullMQ 6 keeps running them alongside the schedulers that replaced them.
+ *
+ * @param {Queue} queue
+ * @param {string[]} activeIds Ids of schedulers to keep.
+ */
+async function removeStaleJobSchedulers(queue, activeIds) {
+    const schedulers = await queue.getJobSchedulers();
+
+    for (const { key, name } of schedulers) {
+        if (!activeIds.includes(key)) {
+            await queue.removeJobScheduler(key);
+            logger.info(`Queue '${queue.name}' removed stale scheduler '${key}' of job '${name}'`);
+        }
+    }
 }
 
 /**

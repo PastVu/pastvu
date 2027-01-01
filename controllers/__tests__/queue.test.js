@@ -68,6 +68,59 @@ describe('queue job completion', () => {
         expect(callback).toHaveBeenCalledWith({ echo: 1 });
     });
 
+    it('runs a scheduled job repeatedly after upserting the same scheduler twice', async () => {
+        expect.assertions(2);
+
+        const jobName = 'scheduled';
+        const repeat = { every: 100 };
+        let resolveSecondRun;
+        const secondRun = new Promise(resolve => {
+            resolveSecondRun = resolve;
+        });
+        let firstJobId;
+
+        queue.process(jobName, jest.fn()
+            .mockImplementationOnce(job => {
+                firstJobId = job.id;
+            })
+            .mockImplementationOnce(job => {
+                resolveSecondRun(job.id !== firstJobId);
+            }));
+
+        try {
+            const template = { opts: { removeOnComplete: 2 } };
+            await queue.upsertJobScheduler(jobName, repeat, template);
+            await queue.upsertJobScheduler(jobName, repeat, template);
+
+            await expect(listener.queue.getJobSchedulersCount()).resolves.toBe(1);
+
+            await expect(secondRun).resolves.toBe(true);
+        } finally {
+            await listener.queue.removeJobScheduler(jobName);
+        }
+    });
+
+    it('removes stale job schedulers and keeps active ones', async () => {
+        expect.assertions(2);
+
+        const repeat = { every: 60000 };
+
+        queue.process('kept', jest.fn());
+
+        try {
+            await queue.upsertJobScheduler('kept', repeat);
+            await queue.upsertJobScheduler('stale', repeat, { name: 'kept' });
+            await queue.removeStaleJobSchedulers(['kept']);
+
+            const schedulers = await listener.queue.getJobSchedulers();
+
+            expect(schedulers.map(({ key }) => key)).toStrictEqual(['kept']);
+            await expect(listener.queue.getJobScheduler('stale')).resolves.toBeUndefined();
+        } finally {
+            await listener.queue.removeJobScheduler('kept');
+        }
+    });
+
     it('runJob returns result.data to the caller', async () => {
         expect.assertions(1);
 

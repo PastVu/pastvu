@@ -19,9 +19,10 @@ const mongoose = require('mongoose');
 const waitDb = require('./connection').waitDb;
 const logger = log4js.getLogger('systemjs.js');
 
-waitDb.then(db => {
-    // Clean up existing functions in db.system.js
-    db.db.collection('system.js').deleteMany({});
+waitDb.then(async db => {
+    // Clean up existing functions in db.system.js. Wait for completion, otherwise
+    // inserts below may reach the server first using another pool connection.
+    await db.db.collection('system.js').deleteMany({});
 
     // Save function to db.system.js
     function saveSystemJSFunc(func) {
@@ -30,14 +31,10 @@ waitDb.then(db => {
         }
 
         db.db.collection('system.js').insertOne(
-            { _id: func.name, value: new mongoose.mongo.Code(func.toString()) },
-            err => {
-                if (err) {
-                    logger.error(err.message);
-                } else {
-                    logger.info(`saveSystemJSFunc: function ${func.name} is added`);
-                }
-            }
+            { _id: func.name, value: new mongoose.mongo.Code(func.toString()) }
+        ).then(
+            () => logger.info(`saveSystemJSFunc: function ${func.name} is added`),
+            err => logger.error(`saveSystemJSFunc: function ${func.name} is not added: ${err.message}`)
         );
     }
 
