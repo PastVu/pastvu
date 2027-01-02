@@ -7,6 +7,10 @@ Our [contributing guide](https://docs.pastvu.com/en/contributing) contains more 
 
 Contributors are expected to adhere to the [code of conduct](CODE_OF_CONDUCT.md).
 
+## Security issues
+
+If you think you have found a security issue, please do not open a public issue, follow our [security policy](SECURITY.md) instead.
+
 ## Licensing
 
 By contributing to PastVu, you agree that your contributions will be licensed under its AGPLv3 license.
