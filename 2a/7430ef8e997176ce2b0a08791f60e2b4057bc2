@@ -1,0 +1,21 @@
+AGENTS.md
+  s_16b9d3077ba4d8::t_64531ed3cc755b 1-30
+CLAUDE.md
+  s_16b9d3077ba4d8::t_2e38220a60c233 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2a7430ef8e997176ce2b0a08791f60e2b4057bc2",
+  "prompts": {},
+  "sessions": {
+    "s_16b9d3077ba4d8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "968b5a26-c714-4c3e-b577-63a3fb6d0ff3",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Ruslan Kabalin <ruslan.kabalin@gmail.com>"
+    }
+  }
+}
