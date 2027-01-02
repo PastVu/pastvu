@@ -27,6 +27,7 @@ The project is built using JavaScript stack containing components:
 * [Pug](https://pugjs.org) is a template engine
 * [Knockout](https://knockoutjs.com/) client-side library is implementing MVVM architecture pattern
 * [Leaflet](https://leafletjs.com/) is used for maps display and interaction
+* [esbuild](https://esbuild.github.io/) bundles front-end JavaScript modules, styles are written in [Less](https://lesscss.org/)
 
 Other dependencies can be found at `package.json` and `public/js/lib/`.
 
@@ -42,7 +43,7 @@ All development and communication for this documentation resources takes place i
 
 We are grateful to the PastVu users community for adding photos and discussing
 them, helping to identify locations, improving information accuracy, taking
-resposibility by moderating uploaded content.
+responsibility by moderating uploaded content.
 
 Our [contributing guidance](https://docs.pastvu.com/en/contributing) contains more information how one can participate in the project including help with [development](https://docs.pastvu.com/en/contributing#development).
 
@@ -67,10 +68,10 @@ docker compose up
 
 Then navigate to `http://localhost:3000` and login with the default user `admin`/`admin`.
 
-See [Frontend build](docs/frontend-build.md) for asset watching, production output,
-and browser compatibility.
+See [Frontend changes](https://docs.pastvu.com/dev/setup#frontend-changes) for
+rebuilding frontend assets as you edit.
 
 ## License
 
-* GNU Affero General Public License (AGPL) v3 or later. See [COPYING](https://github.com/pastvu/pastvu/blob/master/COPYING) for the full license text.
-* Test database used for development setup is licensed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/summary/), geographic and adminstrative boundaries data it contains: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+* GNU Affero General Public License (AGPL) v3 or later. See [COPYING](https://github.com/pastvu/pastvu/blob/main/COPYING) for the full license text.
+* Test database used for development setup is licensed under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/summary/), geographic and administrative boundaries data it contains: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
